@@ -1,12 +1,20 @@
 :root {
   --bg: #09090b;
-  --panel: #111114;
-  --line: rgba(255, 255, 255, .09);
+  --panel: #121216;
+  --panel-hover: #18181d;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-hover: rgba(255, 255, 255, 0.24);
   --muted: #a1a1aa;
-  --white: #f4f4f5;
+  --white: #fafafa;
+  
+  /* Aksen subtle untuk menarik fokus HRD pada CTA & status */
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.16);
+  --success: #4ade80;
 }
 
-* {
+/* FIX: Menggunakan wildcard (*) menggantikan (-) */
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
@@ -19,32 +27,37 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--white);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-body:before {
+/* Background Grid & Ambient Glow */
+body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: -2;
-  background-image: linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: 48px 48px;
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent 90%);
-  mask-image: linear-gradient(to bottom, black, transparent 90%);
+  -webkit-mask-image: linear-gradient(to bottom, black 20%, transparent 90%);
+  mask-image: linear-gradient(to bottom, black 20%, transparent 90%);
 }
 
-body:after {
+body::after {
   content: "";
   position: fixed;
   width: 650px;
   height: 650px;
-  right: -340px;
-  top: 22%;
+  right: -280px;
+  top: 15%;
   border-radius: 50%;
-  background: rgba(110, 110, 130, .09);
-  filter: blur(100px);
+  background: radial-gradient(circle, var(--accent-glow) 0%, rgba(110, 110, 130, 0.05) 70%);
+  filter: blur(110px);
   pointer-events: none;
   z-index: -1;
 }
@@ -54,7 +67,7 @@ body:after {
 }
 
 .glass {
-  background: rgba(17, 17, 20, .78);
+  background: rgba(18, 18, 22, 0.75);
   border: 1px solid var(--line);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
@@ -63,20 +76,23 @@ body:after {
 .section {
   max-width: 1160px;
   margin: auto;
-  padding: 105px 28px;
+  padding: 100px 28px;
 }
 
+/* UPGRADE: Ukuran & kontras lebih nyaman dibaca sekilas */
 .eyebrow {
-  font: 11px 'DM Mono', monospace;
-  letter-spacing: .2em;
-  color: #a1a1aa;
+  font: 500 12px/1.4 'DM Mono', monospace;
+  letter-spacing: 0.18em;
+  color: var(--accent);
   text-transform: uppercase;
+  margin-bottom: 12px;
+  display: inline-block;
 }
 
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity .75s ease, transform .75s cubic-bezier(.2, .7, .2, 1);
+  transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .reveal.show {
@@ -85,37 +101,44 @@ body:after {
 }
 
 .hero-title {
-  font-size: clamp(3.4rem, 7vw, 6.5rem);
-  line-height: .98;
-  letter-spacing: -.075em;
+  font-size: clamp(3.2rem, 6.8vw, 6.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em; /* Dikurangi sedikit dari -0.075em agar huruf tidak saling menempel */
   font-weight: 800;
 }
 
+/* Portrait Section */
 .portrait-wrap {
   position: relative;
   isolation: isolate;
 }
 
-.portrait-wrap:before {
+.portrait-wrap::before {
   content: "";
   position: absolute;
   inset: 8% -8% -4% 10%;
-  border: 1px solid rgba(255, 255, 255, .22);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 48% 48% 18px 18px;
   transform: rotate(7deg);
   z-index: -1;
+  transition: transform 0.5s ease, border-color 0.5s ease;
 }
 
-.portrait-wrap:after {
+.portrait-wrap:hover::before {
+  transform: rotate(4deg) scale(1.02);
+  border-color: var(--accent);
+}
+
+.portrait-wrap::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 60%, #09090b 100%);
+  background: linear-gradient(180deg, transparent 60%, var(--bg) 100%);
   pointer-events: none;
 }
 
 .portrait {
-  filter: contrast(1.02);
+  filter: contrast(1.03);
   object-fit: cover;
   object-position: 50% 20%;
   -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
@@ -124,20 +147,20 @@ body:after {
 
 .orbit {
   position: absolute;
-  border: 1px solid rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 50%;
   inset: -12px;
   animation: orbit 22s linear infinite;
 }
 
-.orbit:after {
+.orbit::after {
   content: "✦";
   position: absolute;
   right: 7%;
   top: 13%;
-  font-size: 22px;
-  color: #fff;
-  text-shadow: 0 0 18px white;
+  font-size: 20px;
+  color: var(--white);
+  text-shadow: 0 0 16px var(--accent);
 }
 
 @keyframes orbit {
@@ -146,173 +169,264 @@ body:after {
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
+  50% { transform: translateY(-8px); }
 }
 
 @keyframes pulse {
-  50% { opacity: .45; box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
 }
 
 .float {
   animation: float 5s ease-in-out infinite;
 }
 
+/* Status "Open to Work" untuk HRD */
 .dot {
-  width: 7px;
-  height: 7px;
-  background: #4ade80;
+  width: 8px;
+  height: 8px;
+  background: var(--success);
   border-radius: 50%;
   display: inline-block;
-  box-shadow: 0 0 0 0 rgba(74, 222, 128, .4);
   animation: pulse 2s infinite;
 }
 
-.pill {
-  border: 1px solid rgba(255, 255, 255, .18);
-  background: rgba(255, 255, 255, .035);
-  border-radius: 999px;
-  padding: 9px 14px;
-  font-size: 11px;
-  color: #d4d4d8;
-  transition: .25s;
-}
-
-.pill:hover, .nav-link.active {
-  background: #f4f4f5;
-  color: #09090b;
-  border-color: #f4f4f5;
-}
-
-.card {
-  background: linear-gradient(145deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018));
+/* Navigation & Filter Pills */
+.pill, .tab-btn {
   border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 13px; /* Naik dari 11px agar lebih mudah diklik & dibaca */
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pill:hover, .nav-link.active,
+.tab-btn:hover, .tab-btn.active {
+  background: var(--white);
+  color: var(--bg);
+  border-color: var(--white);
+  font-weight: 600;
+}
+
+/* Project Cards dengan Elevasi & Inner Highlight */
+.card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
   border-radius: 18px;
   overflow: hidden;
-  transition: transform .35s, border-color .35s, background .35s;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .card:hover {
-  transform: translateY(-7px);
-  border-color: rgba(255, 255, 255, .28);
-  background: rgba(255, 255, 255, .06);
+  transform: translateY(-6px);
+  border-color: var(--line-hover);
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+    0 20px 40px -15px rgba(0, 0, 0, 0.7);
 }
 
 .work-img {
   width: 100%;
-  height: 205px;
+  height: 220px;
   object-fit: cover;
-  transition: transform .7s;
-  filter: saturate(.78);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
+  filter: saturate(0.88);
 }
 
 .card:hover .work-img {
-  transform: scale(1.045);
-  filter: saturate(1);
+  transform: scale(1.04);
+  filter: saturate(1.05);
 }
 
+/* Skill Badges */
 .skill {
-  background: #141417;
-  border: 1px solid rgba(255, 255, 255, .07);
-  border-radius: 15px;
-  padding: 17px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 12px;
   text-align: center;
-  transition: .25s;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.25s ease;
 }
 
 .skill:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, .3);
-  background: #1a1a1f;
+  border-color: var(--line-hover);
+  background: var(--panel-hover);
 }
 
+/* Buttons dengan Touch Target & Kontras Jelas */
 .btn-light {
-  background: #f4f4f5;
-  color: #09090b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--white);
+  color: var(--bg);
+  border: 1px solid var(--white);
   border-radius: 999px;
-  padding: 13px 21px;
-  font-size: 12px;
-  font-weight: 800;
-  transition: .25s;
+  padding: 13px 24px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
 .btn-light:hover {
   transform: translateY(-2px);
-  background: #d4d4d8;
+  background: #e4e4e7;
+  box-shadow: 0 8px 24px -4px rgba(255, 255, 255, 0.25);
 }
 
 .btn-outline {
-  border: 1px solid rgba(255, 255, 255, .28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 999px;
-  padding: 12px 20px;
-  font-size: 12px;
-  transition: .25s;
+  padding: 13px 24px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
 .btn-outline:hover {
-  background: white;
-  color: #09090b;
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--white);
 }
 
+/* Form Inputs */
 .field {
   width: 100%;
-  background: #09090b;
-  border: 1px solid rgba(255, 255, 255, .1);
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 14px 15px;
-  color: white;
-  font-size: 12px;
-  outline: none;
-  transition: .2s;
+  padding: 14px 16px;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 14px; /* Mencegah auto-zoom di iOS Safari (<16px) & lebih terbaca */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field::placeholder {
+  color: #71717a;
 }
 
 .field:focus {
-  border-color: rgba(255, 255, 255, .45);
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Aksesibilitas Navigasi Keyboard */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 #topbar {
-  transition: background .3s, border .3s;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 #topbar.scrolled {
-  background: rgba(9, 9, 11, .9);
+  background: rgba(9, 9, 11, 0.88);
   border-bottom: 1px solid var(--line);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
 
-.tab-btn {
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 9px 15px;
-  font-size: 11px;
-  color: #a1a1aa;
-  transition: .2s;
-}
-
-.tab-btn.active {
-  background: #f4f4f5;
-  color: #09090b;
-  border-color: #f4f4f5;
-}
-
 .modal-backdrop {
-  background: rgba(0, 0, 0, .82);
+  background: rgba(0, 0, 0, 0.82);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
-@media(max-width: 700px) {
-  .section { padding: 78px 20px; }
-  .hero-title { font-size: clamp(3.2rem, 15vw, 5rem); }
-  .portrait-wrap { max-width: 390px; margin: 25px auto 0; }
-  .work-img { height: 230px; }
+@media (max-width: 700px) {
+  .section { padding: 72px 20px; }
+  .hero-title { font-size: clamp(2.8rem, 13vw, 4.5rem); }
+  .portrait-wrap { max-width: 360px; margin: 28px auto 0; }
+  .work-img { height: 210px; }
 }
 
-@media(prefers-reduced-motion: reduce) {
-  *, *:before, *:after {
-    animation-duration: .01ms !important;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
+
+/* Sembunyikan kursor bawaan hanya di perangkat desktop (yang punya mouse) */
+@media (hover: hover) and (pointer: fine) {
+  body, a, button, input, textarea, .pill, .tab-btn, .card {
+    cursor: none !important;
+  }
+
+  /* Titik tengah kursor (Biru Navy dengan tepi Biru Terang) */
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background: #0a192f; /* Biru Navy */
+    border: 2px solid #38bdf8; /* Biru Terang */
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+  }
+
+  /* Lingkaran luar pengikut kursor (Gradasi Navy - Biru Terang) */
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid #38bdf8; /* Biru Terang */
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, rgba(15, 23, 42, 0.55) 100%);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.35), inset 0 0 10px rgba(10, 25, 47, 0.8);
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+
+  /* Efek saat kursor mengarah ke tombol, link, atau kartu proyek */
+  .cursor-ring.hovered {
+    width: 58px;
+    height: 58px;
+    border-color: #7dd3fc;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.32) 0%, rgba(10, 25, 47, 0.7) 100%);
+  }
+
+  .cursor-dot.hovered {
+    width: 6px;
+    height: 6px;
+    background: #38bdf8;
+  }
+}
+
+/* Sembunyikan kursor kustom di layar sentuh (HP/Tablet) */
+@media (hover: none) or (pointer: coarse) {
+  .cursor-dot, .cursor-ring {
+    display: none !important;
+  }
+}
+

@@ -303,5 +303,55 @@
 
   <!-- Custom JavaScript -->
   <script src="script.js"></script>
+  <div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<script>
+  const dot = document.querySelector('.cursor-dot');
+  const ring = document.querySelector('.cursor-ring');
+
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  // Update posisi titik utama secara instan
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    dot.style.left = `${mouseX}px`;
+    dot.style.top = `${mouseY}px`;
+  });
+
+  // Animasi halus (lerp) untuk lingkaran luar agar terasa elegan
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.16;
+    ringY += (mouseY - ringY) * 0.16;
+    ring.style.left = `${ringX}px`;
+    ring.style.top = `${ringY}px`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Membesar otomatis saat hover ke elemen interaktif
+  const interactives = document.querySelectorAll('a, button, input, textarea, .pill, .tab-btn, .card');
+  interactives.forEach((el) => {
+    el.addEventListener('mouseenter', () => {
+      dot.classList.add('hovered');
+      ring.classList.add('hovered');
+    });
+    el.addEventListener('mouseleave', () => {
+      dot.classList.remove('hovered');
+      ring.classList.remove('hovered');
+    });
+  });
+
+  // Sembunyikan kursor saat keluar dari area jendela browser
+  document.addEventListener('mouseleave', () => {
+    dot.style.opacity = '0';
+    ring.style.opacity = '0';
+  });
+  document.addEventListener('mouseenter', () => {
+    dot.style.opacity = '1';
+    ring.style.opacity = '1';
+  });
+</script> 
 </body>
 </html>
