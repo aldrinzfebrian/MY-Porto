@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="description" content="Portfolio pribadi Aldrinz Febrian Lumbantobing — pengalaman organisasi, event, dan keterampilan." />
+  <title>aldrinz.id — Portfolio</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header id="topbar" class="fixed top-0 inset-x-0 z-40">
+    <div class="max-w-6xl mx-auto px-6 h-[76px] flex items-center justify-between">
+      <a href="#home" class="mono text-sm tracking-wide font-medium">aldrinz.id</a>
+      <nav class="hidden md:flex items-center gap-2 text-xs text-zinc-400">
+        <a class="nav-link active px-4 py-2 rounded-full" href="#home">Home</a>
+        <a class="nav-link px-4 py-2 rounded-full" href="#about">About</a>
+        <a class="nav-link px-4 py-2 rounded-full" href="#portfolio">Portfolio</a>
+        <a class="nav-link px-4 py-2 rounded-full" href="#contact">Contact</a>
+      </nav>
+      <button id="menuBtn" class="md:hidden text-zinc-300 p-2" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+    <nav id="mobileMenu" class="hidden md:hidden glass px-6 py-4 space-y-3 text-sm">
+      <a class="block" href="#home">Home</a>
+      <a class="block" href="#about">About</a>
+      <a class="block" href="#portfolio">Portfolio</a>
+      <a class="block" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen max-w-6xl mx-auto px-6 pt-28 pb-12 flex flex-col justify-center">
+      <div class="grid lg:grid-cols-2 gap-12 items-center flex-1">
+        <div class="reveal show relative z-10">
+          <div class="flex items-center gap-3 mb-7 mono text-[10px] tracking-[.2em] text-zinc-400">
+            <span class="dot"></span> AVAILABLE FOR OPPORTUNITIES
+          </div>
+          <h1 class="hero-title">PORT <span class="text-zinc-400">FOLIO</span></h1>
+          <p class="mono text-base sm:text-lg mt-7 text-zinc-200">
+            <span id="typewriter">Be Nice Be Professional</span><span class="animate-pulse">|</span>
+          </p>
+          <p class="text-zinc-400 text-sm leading-7 max-w-lg mt-6">
+            Lulusan SMA Negeri 2 Binjai jurusan Ilmu Pengetahuan Alam (IPA) dengan ketertarikan di bidang <span class="text-zinc-200">pemrograman </span> dan <span class="text-zinc-200">public speaking</span>, serta pengalaman dalam organisasi, serta kepemimpinan. Saya memiliki motivasi tinggi untuk terus belajar dan berkembang dalam berbagai
+          </p>
+          <div class="flex flex-wrap gap-2 mt-6">
+            <span class="pill"><i class="fa-solid fa-mug-hot mr-2"></i>Public Speaking</span>
+            <span class="pill"><i class="fa-solid fa-users mr-2"></i>Team Collaboration</span>
+            <span class="pill"><i class="fa-solid fa-star mr-2"></i>Leadership</span>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-9">
+            <a href="#portfolio" class="btn-light"><i class="fa-solid fa-arrow-down-long mr-2"></i>Explore My Work</a>
+            <a href="#contact" class="btn-outline">Let's Connect <i class="fa-solid fa-arrow-up-right-from-square ml-2"></i></a>
+          </div>
+          <p class="mono text-[10px] text-zinc-600 mt-9">SCROLL TO EXPLORE   ↓</p>
+        </div>
+        
+        <!-- Portrait / Photo Section -->
+        <div class="portrait-wrap float w-full max-w-[460px] mx-auto h-[560px] flex items-end justify-center reveal show">
+          <div class="orbit"></div>
+          <img src="Gemini_Generated_Image_mip8jamip8jamip8-Photoroom.png" alt="Aldrinz memegang kartu identitas" class="portrait relative z-10 h-full w-full" />
+          <div class="absolute z-20 bottom-12 -left-2 sm:left-0 glass rounded-xl px-4 py-3 shadow-2xl">
+            <p class="mono text-[9px] text-zinc-400">PERSONAL PORTFOLIO</p>
+            <p class="font-bold text-sm mt-1">Aldrinz Febrian Lumbantobing</p>
+          </div>
+          <div class="absolute z-20 top-20 -right-1 glass rounded-xl px-3 py-2 mono text-[9px] text-zinc-300">BINJAI · INDONESIA</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section border-t border-white/[.06] reveal">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div>
+          <p class="eyebrow mb-5">About Me ───</p>
+          <h2 class="text-4xl sm:text-5xl font-extrabold tracking-[-.06em] leading-tight">Aldrinz Febrian<br>Lumbantobing</h2>
+          <p class="text-zinc-400 text-sm leading-7 mt-6">
+            Saya merupakan lulusan SMA Negeri 2 Binjai jurusan Ilmu Pengetahuan Alam (IPA), dengan motivasi kerja tinggi, kemampuan komunikasi yang baik, serta ketertarikan besar di bidang analisis data dan <span class="text-zinc-200">pemrograman</span>, khususnya sebagai data analyst. Saya terbiasa bekerja secara individu maupun dalam tim, memiliki kemauan untuk terus belajar, dan senang terlibat dalam kegiatan organisasi.
+          </p>
+          <blockquote class="glass rounded-2xl p-5 mt-7 text-zinc-300">
+            <i class="fa-solid fa-quote-left text-2xl text-zinc-600"></i>
+            <p class="mono italic text-xs leading-6 mt-2">Be Nice Be Professional — ketelitian, manajemen waktu, dan adaptasi cepat dalam setiap pekerjaan.</p>
+          </blockquote>
+          <div class="flex flex-wrap gap-3 mt-7">
+            <a href="#contact" class="btn-light"><i class="fa-regular fa-paper-plane mr-2"></i>Contact Me</a>
+            <a href="#portfolio" class="btn-outline">View Experience <i class="fa-solid fa-arrow-right ml-2"></i></a>
+          </div>
+        </div>
+        <div class="space-y-7">
+          <div class="relative w-64 h-64 mx-auto">
+            <div class="orbit"></div>
+            <img src="FOTO ALDRINZ-Photoroom.png" alt="Foto profil Aldrinz" class="w-full h-full object-cover object-top rounded-full border border-white/20 grayscale-[.25]">
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="glass rounded-2xl p-4 text-center">
+              <i class="fa-solid fa-trophy text-zinc-300"></i>
+              <p class="text-2xl font-extrabold mt-2">6</p>
+              <p class="text-[10px] text-zinc-500">Pengalaman</p>
+            </div>
+            <div class="glass rounded-2xl p-4 text-center">
+              <i class="fa-regular fa-calendar text-zinc-300"></i>
+              <p class="text-2xl font-extrabold mt-2">3</p>
+              <p class="text-[10px] text-zinc-500">Event Utama</p>
+            </div>
+            <div class="glass rounded-2xl p-4 text-center">
+              <i class="fa-solid fa-code text-zinc-300"></i>
+              <p class="text-2xl font-extrabold mt-2">10+</p>
+              <p class="text-[10px] text-zinc-500">Skills & Tools</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section border-t border-white/[.06] reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-9">
+        <div>
+          <p class="eyebrow mb-4">Selected Journey</p>
+          <h2 class="text-4xl sm:text-5xl font-extrabold tracking-[-.06em]">Portfolio Showcase</h2>
+          <p class="text-zinc-400 text-sm mt-3">Explore my journey through organizations, events, and more.</p>
+        </div>
+        <span class="mono text-[10px] text-zinc-600">01 — 06 / EXPERIENCE</span>
+      </div>
+      
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap gap-2 mb-7">
+        <button class="tab-btn active" data-filter="all">All Experience</button>
+        <button class="tab-btn" data-filter="leadership">Leadership</button>
+        <button class="tab-btn" data-filter="organization">Organization</button>
+        <button class="tab-btn" data-filter="activity">Activities</button>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="projectGrid">
+        <article class="card project" data-category="leadership" data-title="Ketua Panitia Natal PA" data-period="Okt 2025 – Feb 2026" data-desc="Memimpin dan mengoordinasikan rangkaian acara Natal Pendalaman Alkitab (PA) Binjai, mulai dari penyusunan kerangka ibadah dan hiburan hingga koordinasi antar divisi." data-highlights="Menyusun kerangka acara secara terstruktur|Mengoordinasikan kerja sama lintas divisi|Mengawal persiapan hingga pelaksanaan acara">
+          <div class="overflow-hidden"><img src="ketua.jpeg" alt="Aldrinz menjadi pembawa acara di kegiatan Natal" width="400" height="300"></div>
+          <div class="p-5">
+            <p class="eyebrow !text-[9px]">PENDALAMAN ALKITAB · BINJAI</p>
+            <h3 class="font-bold text-base mt-2">Ketua Panitia Natal PA</h3>
+            <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[.07]">
+              <span class="mono text-[10px] text-zinc-500">Okt 2025 – Feb 2026</span>
+              <button class="detail-btn text-zinc-300 hover:text-white" aria-label="Detail pengalaman"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project" data-category="organization" data-title="Inti OSIS — Hubungan Dalam" data-period="Sep 2024 – Okt 2025" data-desc="Berperan dalam hubungan internal OSIS SMAN 2 Binjai, membantu koordinasi, penyelesaian masalah, pengembangan relasi, serta terlibat dalam kegiatan besar sekolah SPARC dan KOMIK." data-highlights="Koordinasi komunikasi internal organisasi|Terlibat dalam penyelenggaraan SPARC & KOMIK|Membangun relasi dengan pihak eksternal">
+          <div class="overflow-hidden"><img src="Dusty Black Elegant Wedding Photo Collage Instagram Post.png" alt="Aldrinz mengenakan seragam OSIS" width="400" height="300"></div>
+          <div class="p-5">
+            <p class="eyebrow !text-[9px]">OSIS · SMAN 2 BINJAI</p>
+            <h3 class="font-bold text-base mt-2">Inti OSIS (Hubungan Dalam)</h3>
+            <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[.07]">
+              <span class="mono text-[10px] text-zinc-500">Sep 2024 – Okt 2025</span>
+              <button class="detail-btn text-zinc-300 hover:text-white" aria-label="Detail pengalaman"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project" data-category="activity" data-title="Basketball Player — SMAN 2 Binjai" data-period="SMAN 2 Binjai" data-desc="Berpartisipasi sebagai pemain bola basket yang mewakili tim sekolah dalam kompetisi. Pengalaman ini melatih disiplin, kerja sama tim, fokus, dan sportivitas." data-highlights="Berpartisipasi dalam kompetisi basket sekolah|Melatih koordinasi dan kerja sama tim|Mengembangkan disiplin dan sportivitas">
+          <div class="overflow-hidden"><img src="basket aldrin.jpeg" alt="Aldrinz bermain basket" width="400" height="300"></div>
+          <div class="p-5">
+            <p class="eyebrow !text-[9px]">SPORTS · TEAMWORK</p>
+            <h3 class="font-bold text-base mt-2">Basketball Player</h3>
+            <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[.07]">
+              <span class="mono text-[10px] text-zinc-500">SMAN 2 Binjai</span>
+              <button class="detail-btn text-zinc-300 hover:text-white" aria-label="Detail pengalaman"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project" data-category="leadership" data-title="Wakil Ketua Organisasi PA" data-period="Sep 2024 – Sep 2025" data-desc="Menangani operasional organisasi Pendalaman Alkitab (PA) Binjai serta mendampingi ketua dalam upaya memajukan pelayanan dan kenyamanan ibadah." data-highlights="Membantu operasional organisasi|Mendampingi koordinasi dan keputusan organisasi|Mendukung pelayanan dan kegiatan rutin">
+          <div class="overflow-hidden"><img src="Hijau Modern Kolase Foto Sahabat.png" alt="Aldrinz sebagai wakil ketua organisasi PA" width="400" height="300"></div>
+          <div class="p-5">
+            <p class="eyebrow !text-[9px]">PENDALAMAN ALKITAB · BINJAI</p>
+            <h3 class="font-bold text-base mt-2">Wakil Ketua Organisasi</h3>
+            <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[.07]">
+              <span class="mono text-[10px] text-zinc-500">Sep 2024 – Sep 2025</span>
+              <button class="detail-btn text-zinc-300 hover:text-white" aria-label="Detail pengalaman"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project" data-category="organization" data-title="Anggota Kerohanian Kristen" data-period="Sep 2023 – Sep 2024" data-desc="Terlibat dalam pelayanan ibadah setiap hari Jumat di lingkungan sekolah serta kegiatan sosial bersama UPT Panti Sosial Lansia Binjai." data-highlights="Mendukung pelayanan ibadah rutin|Berpartisipasi dalam kegiatan sosial|Mengembangkan empati dan kolaborasi">
+          <div class="overflow-hidden"><img src="hmm.jpeg" alt="Aldrinz dalam kegiatan ibadah Kristen" width="400" height="300" ></div>
+          <div class="p-5">
+            <p class="eyebrow !text-[9px]">OSIS · BINJAI</p>
+            <h3 class="font-bold text-base mt-2">Anggota Kerohanian Kristen</h3>
+            <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[.07]">
+              <span class="mono text-[10px] text-zinc-500">Sep 2023 – Sep 2024</span>
+              <button class="detail-btn text-zinc-300 hover:text-white" aria-label="Detail pengalaman"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project" data-category="activity" data-title="Anggota PDD — Dokumentasi" data-period="Sep 2023 – Sep 2024" data-desc="Bertanggung jawab atas dokumentasi momen kegiatan Pendalaman Alkitab (PA) Binjai dan menyunting hasil dokumentasi foto." data-highlights="Mendokumentasikan kegiatan organisasi|Melakukan penyuntingan foto|Mengembangkan keterampilan visual dan kreativitas">
+          <div class="overflow-hidden"><img src="pdd.jpeg" alt="Aldrinz dalam kegiatan PDD" width="400" height="300"></div>
+          <div class="p-5">
+            <p class="eyebrow !text-[9px]">PDD · PENDALAMAN ALKITAB</p>
+            <h3 class="font-bold text-base mt-2">Anggota PDD (Dokumentasi)</h3>
+            <div class="flex items-center justify-between mt-5 pt-4 border-t border-white/[.07]">
+              <span class="mono text-[10px] text-zinc-500">Sep 2023 – Sep 2024</span>
+              <button class="detail-btn text-zinc-300 hover:text-white" aria-label="Detail pengalaman"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Skills Showcase -->
+      <div class="mt-20">
+        <p class="eyebrow mb-3">Capabilities</p>
+        <h3 class="text-3xl font-extrabold tracking-tight">My Skills</h3>
+        <p class="text-zinc-400 text-sm mt-2 mb-7">Tools and skills I bring to the table.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div class="skill"><i class="fa-solid fa-code text-xl text-green-300"></i><p class="text-xs mt-3">HTML (HyperText Markup Language)</p></div>
+          <div class="skill"><i class="fa-solid fa-database text-xl text-red-300"></i><p class="text-xs mt-3">MySQL</p></div>
+          <div class="skill"><i class="fa-brands fa-css3-alt text-xl text-blue-300"></i><p class="text-xs mt-3">CSS (Cascading Style Sheets)</p></div>
+          <div class="skill"><i class="fa-brands fa-js text-xl text-yellow-300"></i><p class="text-xs mt-3">JavaScript</p></div>
+          <div class="skill"><i class="fa-brands fa-microsoft text-xl text-blue-300"></i><p class="text-xs mt-3">Microsoft Word</p></div>
+          <div class="skill"><i class="fa-solid fa-file-excel text-xl text-emerald-300"></i><p class="text-xs mt-3">Microsoft Excel</p></div>
+          <div class="skill"><i class="fa-solid fa-palette text-xl text-violet-300"></i><p class="text-xs mt-3">Canva Design</p></div>
+          <div class="skill"><i class="fa-solid fa-film text-xl text-purple-300"></i><p class="text-xs mt-3">CapCut Editing</p></div>
+          <div class="skill"><i class="fa-solid fa-microphone-lines text-xl"></i><p class="text-xs mt-3">Public Speaking</p></div>
+          <div class="skill"><i class="fa-solid fa-camera text-xl"></i><p class="text-xs mt-3">Photography</p></div>
+          <div class="skill"><i class="fa-regular fa-clock text-xl"></i><p class="text-xs mt-3">Time Management</p></div>
+          <div class="skill"><i class="fa-solid fa-language text-xl"></i><p class="text-xs mt-3">Indonesia (Aktif)</p></div>
+          <div class="skill"><i class="fa-solid fa-globe text-xl"></i><p class="text-xs mt-3">English (Pasif)</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section border-t border-white/[.06] reveal">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <p class="eyebrow mb-4">Get In Touch</p>
+          <h2 class="text-4xl sm:text-5xl font-extrabold tracking-[-.06em]">Contact Me</h2>
+          <p class="text-zinc-400 text-sm leading-7 mt-4 max-w-md">Have something in mind? Send a message and let's connect. Feel free to reach out for collaboration, event opportunities, or simply to say hello.</p>
+          <div class="space-y-3 mt-8">
+            <a href="https://www.linkedin.com/in/aldrinz-tobing" target="_blank" rel="noreferrer" class="glass rounded-xl p-4 flex items-center gap-4 hover:bg-white/10 transition">
+              <span class="w-10 h-10 rounded-lg bg-blue-500/15 flex items-center justify-center text-blue-300"><i class="fa-brands fa-linkedin-in"></i></span>
+              <span><b class="text-sm">LinkedIn</b><small class="block text-zinc-500 text-xs">@aldrinz-tobing</small></span>
+              <i class="fa-solid fa-arrow-up-right-from-square ml-auto text-zinc-600 text-xs"></i>
+            </a>
+            <a href="https://wa.me/628971224213" target="_blank" rel="noreferrer" class="glass rounded-xl p-4 flex items-center gap-4 hover:bg-white/10 transition">
+              <span class="w-10 h-10 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-300"><i class="fa-brands fa-whatsapp"></i></span>
+              <span><b class="text-sm">WhatsApp</b><small class="block text-zinc-500 text-xs">+62 897-1224-213</small></span>
+              <i class="fa-solid fa-arrow-up-right-from-square ml-auto text-zinc-600 text-xs"></i>
+            </a>
+            <a href="mailto:aldrinztobing@gmail.com" class="glass rounded-xl p-4 flex items-center gap-4 hover:bg-white/10 transition">
+              <span class="w-10 h-10 rounded-lg bg-red-500/15 flex items-center justify-center text-red-300"><i class="fa-regular fa-envelope"></i></span>
+              <span><b class="text-sm">Gmail</b><small class="block text-zinc-500 text-xs">aldrinztobing@gmail.com</small></span>
+              <i class="fa-solid fa-arrow-up-right-from-square ml-auto text-zinc-600 text-xs"></i>
+            </a>
+          </div>
+        </div>
+        <form id="contactForm" class="glass rounded-3xl p-6 sm:p-8 space-y-4">
+          <div><label class="block text-xs text-zinc-400 mb-2" for="name">Your Name</label><input class="field" id="name" required placeholder="Masukkan nama"></div>
+          <div><label class="block text-xs text-zinc-400 mb-2" for="email">Your Email</label><input class="field" id="email" type="email" required placeholder="nama@email.com"></div>
+          <div><label class="block text-xs text-zinc-400 mb-2" for="message">Your Message</label><textarea class="field" id="message" rows="5" required placeholder="Tulis pesan kamu..."></textarea></div>
+          <button class="btn-light w-full" type="submit"><i class="fa-regular fa-paper-plane mr-2"></i>Send Message <i class="fa-solid fa-arrow-right ml-2"></i></button>
+          <p class="text-[10px] text-zinc-600 text-center">Pesan akan dibuka melalui aplikasi email kamu.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[.07] px-6 py-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row gap-3 items-center justify-between">
+      <p class="mono text-[10px] text-zinc-500">© <span id="year"></span> Aldrinz Febrian Lumbantobing</p>
+      <p class="mono text-[10px] text-zinc-500">BE NICE · BE PROFESSIONAL</p>
+      <a href="#home" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up text-xs"></i></a>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 modal-backdrop">
+    <div class="glass rounded-3xl p-7 max-w-xl w-full relative">
+      <button id="closeModal" class="absolute top-5 right-5 text-zinc-400 hover:text-white" aria-label="Tutup"><i class="fa-solid fa-xmark text-lg"></i></button>
+      <p class="eyebrow mb-3">Experience Detail</p>
+      <h3 id="modalTitle" class="text-2xl font-extrabold pr-8"></h3>
+      <p id="modalPeriod" class="mono text-[10px] text-zinc-500 mt-2"></p>
+      <p id="modalDesc" class="text-sm text-zinc-300 leading-7 mt-5"></p>
+      <ul id="modalHighlights" class="mt-5 space-y-3 text-xs text-zinc-400"></ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 glass rounded-xl px-5 py-3 text-xs text-white opacity-0 translate-y-4 pointer-events-none transition-all">Berhasil</div>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
