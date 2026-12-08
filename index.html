@@ -23,7 +23,7 @@
   <!-- Header / Navigation -->
   <header id="topbar" class="fixed top-0 inset-x-0 z-40">
     <div class="max-w-6xl mx-auto px-6 h-[76px] flex items-center justify-between">
-      <a href="#home" class="mono text-sm tracking-wide font-medium">aldrinz.id</a>
+      <a href="#home" class="mono text-sm tracking-wide font-medium hover:text-sky-400 transition-colors">aldrinz.id</a>
       <nav class="hidden md:flex items-center gap-2 text-xs text-zinc-400">
         <a class="nav-link active px-4 py-2 rounded-full" href="#home">Home</a>
         <a class="nav-link px-4 py-2 rounded-full" href="#about">About</a>
@@ -41,7 +41,7 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
+   <!-- Hero Section -->
     <section id="home" class="min-h-screen max-w-6xl mx-auto px-6 pt-28 pb-12 flex flex-col justify-center">
       <div class="grid lg:grid-cols-2 gap-12 items-center flex-1">
         <div class="reveal show relative z-10">
@@ -50,10 +50,10 @@
           </div>
           <h1 class="hero-title">PORT <span class="text-zinc-400">FOLIO</span></h1>
           <p class="mono text-base sm:text-lg mt-7 text-zinc-200">
-            <span id="typewriter">Be Nice Be Professional</span><span class="animate-pulse">|</span>
+            <span id="typewriter">Be Nice Be Professional</span><span class="animate-pulse text-sky-400">|</span>
           </p>
           <p class="text-zinc-400 text-sm leading-7 max-w-lg mt-6">
-            Lulusan SMA Negeri 2 Binjai jurusan Ilmu Pengetahuan Alam (IPA) dengan ketertarikan di bidang <span class="text-zinc-200">pemrograman </span> dan <span class="text-zinc-200">public speaking</span>, serta pengalaman dalam organisasi, serta kepemimpinan. Saya memiliki motivasi tinggi untuk terus belajar dan berkembang dalam berbagai
+            Lulusan SMA Negeri 2 Binjai jurusan Ilmu Pengetahuan Alam (IPA) dengan ketertarikan di bidang <span class="text-zinc-200">pemrograman</span> dan <span class="text-zinc-200">public speaking</span>, serta pengalaman dalam organisasi dan kepemimpinan. Saya memiliki motivasi tinggi untuk terus belajar dan berkembang dalam berbagai tantangan baru.
           </p>
           <div class="flex flex-wrap gap-2 mt-6">
             <span class="pill"><i class="fa-solid fa-mug-hot mr-2"></i>Public Speaking</span>
@@ -67,18 +67,35 @@
           <p class="mono text-[10px] text-zinc-600 mt-9">SCROLL TO EXPLORE   ↓</p>
         </div>
         
-        <!-- Portrait / Photo Section -->
-        <div class="portrait-wrap float w-full max-w-[460px] mx-auto h-[560px] flex items-end justify-center reveal show">
-          <div class="orbit"></div>
-          <img src="Gemini_Generated_Image_mip8jamip8jamip8-Photoroom.png" alt="Aldrinz memegang kartu identitas" class="portrait relative z-10 h-full w-full" />
-          <div class="absolute z-20 bottom-12 -left-2 sm:left-0 glass rounded-xl px-4 py-3 shadow-2xl">
+        <!-- Portrait / Photo Section (Hover Reveal + Click Switch) -->
+        <div id="heroPortraitBox" class="portrait-wrap float w-full max-w-[460px] mx-auto h-[560px] flex items-end justify-center reveal show select-none relative z-20">
+          <div class="orbit pointer-events-none"></div>
+
+          <!-- Foto 1: Normal -->
+          <img
+            id="basePortrait"
+            draggable="false"
+            src="Gemini_Generated_Image_mip8jamip8jamip8-Photoroom.png"
+            alt="Aldrinz memegang kartu identitas"
+            class="portrait relative z-10 h-full w-full transition-opacity duration-500 pointer-events-none"/>
+
+
+          <!-- Canvas Lensa Cair Diperluas (-inset-20) agar tepi cahaya tidak terpotong -->
+          <canvas id="portraitRevealCanvas" class="absolute -inset-20 z-[15] pointer-events-none"></canvas>
+
+          <div class="absolute z-20 bottom-12 -left-2 sm:left-0 glass rounded-xl px-4 py-3 shadow-2xl pointer-events-none">
             <p class="mono text-[9px] text-zinc-400">PERSONAL PORTFOLIO</p>
             <p class="font-bold text-sm mt-1">Aldrinz Febrian Lumbantobing</p>
           </div>
-          <div class="absolute z-20 top-20 -right-1 glass rounded-xl px-3 py-2 mono text-[9px] text-zinc-300">BINJAI · INDONESIA</div>
+          <div class="absolute z-20 top-20 -right-1 glass rounded-xl px-3 py-2 mono text-[9px] text-zinc-300 pointer-events-none">BINJAI · INDONESIA</div>
         </div>
       </div>
     </section>
+        
+
+
+
+   
 
     <!-- About Section -->
     <section id="about" class="section border-t border-white/[.06] reveal">
@@ -101,7 +118,7 @@
         <div class="space-y-7">
           <div class="relative w-64 h-64 mx-auto">
             <div class="orbit"></div>
-            <img src="FOTO ALDRINZ-Photoroom.png" alt="Foto profil Aldrinz" class="w-full h-full object-cover object-top rounded-full border border-white/20 grayscale-[.25]">
+            <img src="FOTO ALDRINZ-Photoroom.png" alt="Foto profil Aldrinz" class="w-full h-full object-cover object-top rounded-full border border-white/20 grayscale-[.15]">
           </div>
           <div class="grid grid-cols-3 gap-3">
             <div class="glass rounded-2xl p-4 text-center">
@@ -143,10 +160,10 @@
         <button class="tab-btn" data-filter="activity">Activities</button>
       </div>
 
-      <!-- Project Cards Grid -->
+      <!-- Project Cards Grid (Semua Media Foto Tetap Utuh) -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="projectGrid">
         <article class="card project" data-category="leadership" data-title="Ketua Panitia Natal PA" data-period="Okt 2025 – Feb 2026" data-desc="Memimpin dan mengoordinasikan rangkaian acara Natal Pendalaman Alkitab (PA) Binjai, mulai dari penyusunan kerangka ibadah dan hiburan hingga koordinasi antar divisi." data-highlights="Menyusun kerangka acara secara terstruktur|Mengoordinasikan kerja sama lintas divisi|Mengawal persiapan hingga pelaksanaan acara">
-          <div class="overflow-hidden"><img src="ketua.jpeg" alt="Aldrinz menjadi pembawa acara di kegiatan Natal" width="400" height="300"></div>
+          <div class="overflow-hidden"><img src="ketua.jpeg" alt="Aldrinz menjadi pembawa acara di kegiatan Natal" class="work-img" width="400" height="300"></div>
           <div class="p-5">
             <p class="eyebrow !text-[9px]">PENDALAMAN ALKITAB · BINJAI</p>
             <h3 class="font-bold text-base mt-2">Ketua Panitia Natal PA</h3>
@@ -158,7 +175,7 @@
         </article>
 
         <article class="card project" data-category="organization" data-title="Inti OSIS — Hubungan Dalam" data-period="Sep 2024 – Okt 2025" data-desc="Berperan dalam hubungan internal OSIS SMAN 2 Binjai, membantu koordinasi, penyelesaian masalah, pengembangan relasi, serta terlibat dalam kegiatan besar sekolah SPARC dan KOMIK." data-highlights="Koordinasi komunikasi internal organisasi|Terlibat dalam penyelenggaraan SPARC & KOMIK|Membangun relasi dengan pihak eksternal">
-          <div class="overflow-hidden"><img src="Dusty Black Elegant Wedding Photo Collage Instagram Post.png" alt="Aldrinz mengenakan seragam OSIS" width="400" height="300"></div>
+          <div class="overflow-hidden"><img src="Dusty Black Elegant Wedding Photo Collage Instagram Post.png" alt="Aldrinz mengenakan seragam OSIS" class="work-img" width="400" height="300"></div>
           <div class="p-5">
             <p class="eyebrow !text-[9px]">OSIS · SMAN 2 BINJAI</p>
             <h3 class="font-bold text-base mt-2">Inti OSIS (Hubungan Dalam)</h3>
@@ -170,7 +187,7 @@
         </article>
 
         <article class="card project" data-category="activity" data-title="Basketball Player — SMAN 2 Binjai" data-period="SMAN 2 Binjai" data-desc="Berpartisipasi sebagai pemain bola basket yang mewakili tim sekolah dalam kompetisi. Pengalaman ini melatih disiplin, kerja sama tim, fokus, dan sportivitas." data-highlights="Berpartisipasi dalam kompetisi basket sekolah|Melatih koordinasi dan kerja sama tim|Mengembangkan disiplin dan sportivitas">
-          <div class="overflow-hidden"><img src="basket aldrin.jpeg" alt="Aldrinz bermain basket" width="400" height="300"></div>
+          <div class="overflow-hidden"><img src="basket aldrin.jpeg" alt="Aldrinz bermain basket" class="work-img" width="400" height="300"></div>
           <div class="p-5">
             <p class="eyebrow !text-[9px]">SPORTS · TEAMWORK</p>
             <h3 class="font-bold text-base mt-2">Basketball Player</h3>
@@ -182,7 +199,7 @@
         </article>
 
         <article class="card project" data-category="leadership" data-title="Wakil Ketua Organisasi PA" data-period="Sep 2024 – Sep 2025" data-desc="Menangani operasional organisasi Pendalaman Alkitab (PA) Binjai serta mendampingi ketua dalam upaya memajukan pelayanan dan kenyamanan ibadah." data-highlights="Membantu operasional organisasi|Mendampingi koordinasi dan keputusan organisasi|Mendukung pelayanan dan kegiatan rutin">
-          <div class="overflow-hidden"><img src="Hijau Modern Kolase Foto Sahabat.png" alt="Aldrinz sebagai wakil ketua organisasi PA" width="400" height="300"></div>
+          <div class="overflow-hidden"><img src="Hijau Modern Kolase Foto Sahabat.png" alt="Aldrinz sebagai wakil ketua organisasi PA" class="work-img" width="400" height="300"></div>
           <div class="p-5">
             <p class="eyebrow !text-[9px]">PENDALAMAN ALKITAB · BINJAI</p>
             <h3 class="font-bold text-base mt-2">Wakil Ketua Organisasi</h3>
@@ -194,7 +211,7 @@
         </article>
 
         <article class="card project" data-category="organization" data-title="Anggota Kerohanian Kristen" data-period="Sep 2023 – Sep 2024" data-desc="Terlibat dalam pelayanan ibadah setiap hari Jumat di lingkungan sekolah serta kegiatan sosial bersama UPT Panti Sosial Lansia Binjai." data-highlights="Mendukung pelayanan ibadah rutin|Berpartisipasi dalam kegiatan sosial|Mengembangkan empati dan kolaborasi">
-          <div class="overflow-hidden"><img src="hmm.jpeg" alt="Aldrinz dalam kegiatan ibadah Kristen" width="400" height="300" ></div>
+          <div class="overflow-hidden"><img src="hmm.jpeg" alt="Aldrinz dalam kegiatan ibadah Kristen" class="work-img" width="400" height="300"></div>
           <div class="p-5">
             <p class="eyebrow !text-[9px]">OSIS · BINJAI</p>
             <h3 class="font-bold text-base mt-2">Anggota Kerohanian Kristen</h3>
@@ -206,7 +223,7 @@
         </article>
 
         <article class="card project" data-category="activity" data-title="Anggota PDD — Dokumentasi" data-period="Sep 2023 – Sep 2024" data-desc="Bertanggung jawab atas dokumentasi momen kegiatan Pendalaman Alkitab (PA) Binjai dan menyunting hasil dokumentasi foto." data-highlights="Mendokumentasikan kegiatan organisasi|Melakukan penyuntingan foto|Mengembangkan keterampilan visual dan kreativitas">
-          <div class="overflow-hidden"><img src="pdd.jpeg" alt="Aldrinz dalam kegiatan PDD" width="400" height="300"></div>
+          <div class="overflow-hidden"><img src="pdd.jpeg" alt="Aldrinz dalam kegiatan PDD" class="work-img" width="400" height="1000"></div>
           <div class="p-5">
             <p class="eyebrow !text-[9px]">PDD · PENDALAMAN ALKITAB</p>
             <h3 class="font-bold text-base mt-2">Anggota PDD (Dokumentasi)</h3>
@@ -301,57 +318,10 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 glass rounded-xl px-5 py-3 text-xs text-white opacity-0 translate-y-4 pointer-events-none transition-all">Berhasil</div>
 
+  <!-- Canvas Cursor Trail Effect -->
+  <canvas id="cursorCanvas"></canvas>
+
   <!-- Custom JavaScript -->
   <script src="script.js"></script>
-  <div class="cursor-dot"></div>
-<div class="cursor-ring"></div>
-<script>
-  const dot = document.querySelector('.cursor-dot');
-  const ring = document.querySelector('.cursor-ring');
-
-  let mouseX = 0, mouseY = 0;
-  let ringX = 0, ringY = 0;
-
-  // Update posisi titik utama secara instan
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    dot.style.left = `${mouseX}px`;
-    dot.style.top = `${mouseY}px`;
-  });
-
-  // Animasi halus (lerp) untuk lingkaran luar agar terasa elegan
-  function animateRing() {
-    ringX += (mouseX - ringX) * 0.16;
-    ringY += (mouseY - ringY) * 0.16;
-    ring.style.left = `${ringX}px`;
-    ring.style.top = `${ringY}px`;
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
-
-  // Membesar otomatis saat hover ke elemen interaktif
-  const interactives = document.querySelectorAll('a, button, input, textarea, .pill, .tab-btn, .card');
-  interactives.forEach((el) => {
-    el.addEventListener('mouseenter', () => {
-      dot.classList.add('hovered');
-      ring.classList.add('hovered');
-    });
-    el.addEventListener('mouseleave', () => {
-      dot.classList.remove('hovered');
-      ring.classList.remove('hovered');
-    });
-  });
-
-  // Sembunyikan kursor saat keluar dari area jendela browser
-  document.addEventListener('mouseleave', () => {
-    dot.style.opacity = '0';
-    ring.style.opacity = '0';
-  });
-  document.addEventListener('mouseenter', () => {
-    dot.style.opacity = '1';
-    ring.style.opacity = '1';
-  });
-</script> 
 </body>
 </html>

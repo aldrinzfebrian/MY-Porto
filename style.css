@@ -6,14 +6,11 @@
   --line-hover: rgba(255, 255, 255, 0.24);
   --muted: #a1a1aa;
   --white: #fafafa;
-  
-  /* Aksen subtle untuk menarik fokus HRD pada CTA & status */
   --accent: #38bdf8;
   --accent-glow: rgba(56, 189, 248, 0.16);
   --success: #4ade80;
 }
 
-/* FIX: Menggunakan wildcard (*) menggantikan (-) */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -31,6 +28,21 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
 }
 
 /* Background Grid & Ambient Glow */
@@ -79,7 +91,6 @@ body::after {
   padding: 100px 28px;
 }
 
-/* UPGRADE: Ukuran & kontras lebih nyaman dibaca sekilas */
 .eyebrow {
   font: 500 12px/1.4 'DM Mono', monospace;
   letter-spacing: 0.18em;
@@ -103,7 +114,7 @@ body::after {
 .hero-title {
   font-size: clamp(3.2rem, 6.8vw, 6.2rem);
   line-height: 1.02;
-  letter-spacing: -0.05em; /* Dikurangi sedikit dari -0.075em agar huruf tidak saling menempel */
+  letter-spacing: -0.05em;
   font-weight: 800;
 }
 
@@ -182,7 +193,7 @@ body::after {
   animation: float 5s ease-in-out infinite;
 }
 
-/* Status "Open to Work" untuk HRD */
+/* Status "Open to Work" */
 .dot {
   width: 8px;
   height: 8px;
@@ -198,10 +209,9 @@ body::after {
   background: rgba(255, 255, 255, 0.03);
   border-radius: 999px;
   padding: 9px 16px;
-  font-size: 13px; /* Naik dari 11px agar lebih mudah diklik & dibaca */
+  font-size: 13px;
   font-weight: 500;
   color: var(--muted);
-  cursor: pointer;
   transition: all 0.25s ease;
 }
 
@@ -213,7 +223,7 @@ body::after {
   font-weight: 600;
 }
 
-/* Project Cards dengan Elevasi & Inner Highlight */
+/* Project Cards */
 .card {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
   border: 1px solid var(--line);
@@ -225,23 +235,23 @@ body::after {
 
 .card:hover {
   transform: translateY(-6px);
-  border-color: var(--line-hover);
+  border-color: rgba(56, 189, 248, 0.4);
   box-shadow: 
     inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
-    0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    0 20px 40px -15px rgba(0, 0, 0, 0.75);
 }
 
 .work-img {
   width: 100%;
-  height: 220px;
-  object-fit: cover;
+  height: auto;
+  display: block;
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
-  filter: saturate(0.88);
+  filter: saturate(0.92);
 }
 
 .card:hover .work-img {
-  transform: scale(1.04);
-  filter: saturate(1.05);
+  transform: scale(1.05);
+  filter: saturate(1.08);
 }
 
 /* Skill Badges */
@@ -258,11 +268,11 @@ body::after {
 
 .skill:hover {
   transform: translateY(-4px);
-  border-color: var(--line-hover);
+  border-color: rgba(56, 189, 248, 0.35);
   background: var(--panel-hover);
 }
 
-/* Buttons dengan Touch Target & Kontras Jelas */
+/* Buttons */
 .btn-light {
   display: inline-flex;
   align-items: center;
@@ -275,7 +285,6 @@ body::after {
   padding: 13px 24px;
   font-size: 13.5px;
   font-weight: 700;
-  cursor: pointer;
   transition: all 0.25s ease;
 }
 
@@ -297,7 +306,6 @@ body::after {
   padding: 13px 24px;
   font-size: 13.5px;
   font-weight: 600;
-  cursor: pointer;
   transition: all 0.25s ease;
 }
 
@@ -316,7 +324,7 @@ body::after {
   padding: 14px 16px;
   color: var(--white);
   font-family: inherit;
-  font-size: 14px; /* Mencegah auto-zoom di iOS Safari (<16px) & lebih terbaca */
+  font-size: 14px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -330,7 +338,6 @@ body::after {
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
-/* Aksesibilitas Navigasi Keyboard */
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -369,64 +376,49 @@ a:focus-visible, button:focus-visible {
   }
 }
 
-/* Sembunyikan kursor bawaan hanya di perangkat desktop (yang punya mouse) */
-@media (hover: hover) and (pointer: fine) {
-  body, a, button, input, textarea, .pill, .tab-btn, .card {
+/* Menghilangkan kursor bawaan laptop secara menyeluruh di perangkat desktop */
+@media (pointer: fine) {
+  html, body, *, *::before, *::after {
     cursor: none !important;
-  }
-
-  /* Titik tengah kursor (Biru Navy dengan tepi Biru Terang) */
-  .cursor-dot {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 10px;
-    height: 10px;
-    background: #0a192f; /* Biru Navy */
-    border: 2px solid #38bdf8; /* Biru Terang */
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
-  }
-
-  /* Lingkaran luar pengikut kursor (Gradasi Navy - Biru Terang) */
-  .cursor-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1.5px solid #38bdf8; /* Biru Terang */
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, rgba(15, 23, 42, 0.55) 100%);
-    box-shadow: 0 0 16px rgba(56, 189, 248, 0.35), inset 0 0 10px rgba(10, 25, 47, 0.8);
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-  }
-
-  /* Efek saat kursor mengarah ke tombol, link, atau kartu proyek */
-  .cursor-ring.hovered {
-    width: 58px;
-    height: 58px;
-    border-color: #7dd3fc;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.32) 0%, rgba(10, 25, 47, 0.7) 100%);
-  }
-
-  .cursor-dot.hovered {
-    width: 6px;
-    height: 6px;
-    background: #38bdf8;
   }
 }
 
-/* Sembunyikan kursor kustom di layar sentuh (HP/Tablet) */
-@media (hover: none) or (pointer: coarse) {
-  .cursor-dot, .cursor-ring {
+/* Canvas Kursor Jejak Cahaya (Cursor Trail Effect) */
+#cursorCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Sembunyikan kanvas kursor di perangkat layar sentuh (HP/Tablet) */
+@media (hover: none) and (pointer: coarse) {
+  #cursorCanvas {
     display: none !important;
   }
 }
 
+/* Efek Hover Reveal pada Portrait Hero */
+#heroPortraitBox {
+  touch-action: pan-y;
+  position: relative;
+}
+
+#heroPortraitBox img,
+#portraitRevealCanvas,
+#heroPortraitBox .orbit {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* Kalibrasi presisi agar mata, dagu, bahu & kartu ID sejajar 100% dengan foto Normal */
+.cyber-calibrated {
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  transform: scale(1.25) translate(-2%, -10.5%);
+  transform-origin: center bottom;
+}
